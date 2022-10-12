@@ -1,4 +1,4 @@
-# Learning Objectives
+## Learning Objectives
 
 1. How to manipulate and analyze 16S data (basic flow)
 2. Introduction to packages used to analyze 16S data (phyloseq, vegan)
@@ -151,7 +151,7 @@ disp <- betadisper(do, sample_data(GlobalPatterns)$SampleType)
 permutest(disp)
 ```
 
-# For next time…
+## For next time…
 
 16S rRNA analysis does not stop here! There are many other ways to analyze and view 16S rRNA data 
 
