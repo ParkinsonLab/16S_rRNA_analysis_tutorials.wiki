@@ -239,7 +239,7 @@ There are a number of taxonomy classifiers that you can use with the qiime2 feat
 qiime feature-classifier classify-sklearn --i-reads deblur_output/representative_sequences.qza \
                                           --i-classifier ~/Downloads/gg-13-8-99-nb-classifier.qza\
                                           --p-n-jobs 4 \
-																					--o-classification taxonomy.qza
+                                          --o-classification taxonomy.qza
                    
 #as with all QZA files, you can export the output file to take a look at the classifications and confidence scores
 #note: it will output a TSV file not a QZV file into a newly made directory taxa/
