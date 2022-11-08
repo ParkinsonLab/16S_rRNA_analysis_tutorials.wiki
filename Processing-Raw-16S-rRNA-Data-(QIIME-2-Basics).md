@@ -317,14 +317,14 @@ qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_v
 [[ANCOM](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/)] is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount of 1 first needs to be added:
 
 ```bash
-qiime composition add-pseudocount --i-table deblur_output/deblur_table_filt.qza \
-                                  --o-composition-table deblur_output/deblur_table_filt_pseudocount.qza
+qiime composition add-pseudocount --i-table deblur_output/table.qza \
+                                  --o-composition-table deblur_output/table_pseudocount.qza
 ```
 
 Then ANCOM can be run with this command; note that CATEGORY is a placeholder for the text label of your category of interest from the metadata file:
 
 ```bash
-qiime composition ancom --i-table deblur_output/deblur_table_filt_pseudocount.qza \
+qiime composition ancom --i-table deblur_output/table_pseudocount.qza \
                         --m-metadata-file metadata.tsv \
                         --m-metadata-column CATEGORY \
                         --output-dir ancom_output
