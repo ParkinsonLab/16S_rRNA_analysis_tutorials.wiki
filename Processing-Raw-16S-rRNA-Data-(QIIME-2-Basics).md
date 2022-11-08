@@ -277,14 +277,14 @@ qiime taxa barplot --i-table deblur_output/table.qza \
                    --o-visualization qzv_files/barplot.qzv
 ```
 
-The visualizer allows for you to label the samples according to their metadata types, but the plots are not summed together according to their metadata, so we have to rerun the above command after running a new command first to group the samples by metadata - this creates a new feature table (you have to do this for each metadata category) which becomes the new input for the above same taxa barplot command (again, run each time for each metadata category). 
+The visualizer allows for you to label the samples according to their metadata types, but the plots are not summed together according to their metadata, so we have to rerun the above command after running a new command first to group the samples by metadata - this creates a new feature table (you have to do this for each metadata category) which becomes the new input for the above same taxa barplot command (again, run each time for each metadata category). Note: The only category of interest for this dataset is treatment. 
 
 ```bash
 qiime feature-table group --i-table deblur_output/table.qza \
                           --p-axis sample \
                           --p-mode sum \
                           --m-metadata-file metadata.tsv \
-                          --m-metadata-column treatment \ #category of interest
+                          --m-metadata-column treatment \ 
                           --o-grouped-table deblur_output/table_trt.qza
 
 qiime taxa barplot --i-table deblur_output/table_trt.qza \
@@ -299,7 +299,7 @@ Common alpha and beta-diversity metrics can be calculated with a single command 
 
 ```bash
 qiime diversity core-metrics-phylogenetic --i-table deblur_output/table.qza \
-                                          --i-phylogeny tree_out/rep_seqs_aligned_masked_tree_rooted.qza
+                                          --i-phylogeny tree_out/rep_seqs_aligned_masked_tree_rooted.qza \
                                           --p-sampling-depth X \
                                           --m-metadata-file metadata.tsv \
                                           --p-n-jobs 4 \
@@ -323,12 +323,12 @@ qiime composition add-pseudocount --i-table deblur_output/table.qza \
                                   --o-composition-table deblur_output/table_pseudocount.qza
 ```
 
-Then ANCOM can be run with this command:
+Then ANCOM can be run with the command below. The sample groupings we are comparing in this tutorial is treatment. 
 
 ```bash
 qiime composition ancom --i-table deblur_output/table_pseudocount.qza \
                         --m-metadata-file metadata.tsv \
-                        --m-metadata-column treatment \ #category of interest
+                        --m-metadata-column treatment \ 
                         --output-dir ancom_output
 ```
 
