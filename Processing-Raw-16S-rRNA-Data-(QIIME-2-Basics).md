@@ -282,7 +282,7 @@ qiime feature-table group --i-table deblur_output/table.qza \
                           --p-axis sample \
                           --p-mode sum \
                           --m-metadata-file metadata.tsv \
-                          --m-metadata-column treatment \
+                          --m-metadata-column treatment \ #category of interest
                           --o-grouped-table deblur_output/table_trt.qza
 
 qiime taxa barplot --i-table deblur_output/table_trt.qza \
@@ -321,12 +321,12 @@ qiime composition add-pseudocount --i-table deblur_output/table.qza \
                                   --o-composition-table deblur_output/table_pseudocount.qza
 ```
 
-Then ANCOM can be run with this command; note that CATEGORY is a placeholder for the text label of your category of interest from the metadata file:
+Then ANCOM can be run with this command:
 
 ```bash
 qiime composition ancom --i-table deblur_output/table_pseudocount.qza \
                         --m-metadata-file metadata.tsv \
-                        --m-metadata-column CATEGORY \
+                        --m-metadata-column treatment \ #category of interest
                         --output-dir ancom_output
 ```
 
