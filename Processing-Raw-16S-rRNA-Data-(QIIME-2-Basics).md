@@ -61,7 +61,7 @@ Individual html reports can be found in the FASTQC output directory. You can vie
 
 ### 1.3 Trim primers
 
-Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [[cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html)](http://cutadapt.readthedocs.io/en/stable/guide.html). 
+Screen out reads that do not begin with primer sequence and remove primer sequence from reads using [[cutadapt](http://cutadapt.readthedocs.io/en/stable/guide.html)]. 
 
 The below primers correspond to the 16S V4-V5 region (Bacteria-specific primer set).
 
@@ -127,11 +127,11 @@ All of the FASTQs are now in the single artifact file `reads_trimmed.qza`. This
 
 ## 2. Denoising the reads into amplicon sequence variants
 
-At this stage the main 2 pipelines you can use are based on either [[deblur](https://github.com/biocore/deblur)](https://github.com/biocore/deblur) or [[DADA2](https://benjjneb.github.io/dada2/tutorial.html)](https://benjjneb.github.io/dada2/tutorial.html). Below we will describe the commands for running deblur because it is faster than DADA2. See [[here](https://github.com/LangilleLab/microbiome_helper/wiki/QIIME2-DADA2-Quick-Reference)](https://github.com/LangilleLab/microbiome_helper/wiki/QIIME2-DADA2-Quick-Reference) if you are interested in running DADA2.
+At this stage the main 2 pipelines you can use are based on either [[deblur](https://github.com/biocore/deblur)] or [[DADA2](https://benjjneb.github.io/dada2/tutorial.html)]. Below we will describe the commands for running deblur because it is faster than DADA2. See [[here](https://github.com/LangilleLab/microbiome_helper/wiki/QIIME2-DADA2-Quick-Reference)] if you are interested in running DADA2.
 
 ### 2.1 Join paired-end reads
 
-Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [[VSEARCH](https://github.com/torognes/vsearch)](https://github.com/torognes/vsearch).
+Currently deblur doesn't support unjoined paired-end reads. Forward and reverse reads can be joined with [[VSEARCH](https://github.com/torognes/vsearch)].
 
 ```bash
 qiime vsearch join-pairs --i-demultiplexed-seqs reads_trimmed.qza \
@@ -156,7 +156,7 @@ qiime demux summarize --i-data reads_trimmed_joined_f.qza --o-visualization qzv_
 
 ### 2.3 Running deblur
 
-Run the [[deblur](https://github.com/biocore/deblur)](https://github.com/biocore/deblur) workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set `--p-min-reads 1`, and is for 16S sequences only. 
+Run the [[deblur](https://github.com/biocore/deblur)] workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set `--p-min-reads 1`, and is for 16S sequences only. 
 
 Use “qzv_files/reads_trimmed_joined_f.qzv” (Interactive Quality Plot tab) in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. Quality scores generally should not drop below 30. If quality profiles are good, we still generally need to trim the last 10 nucleotides.
 
@@ -187,11 +187,11 @@ qiime feature-table summarize \
 
 **Ensure that sufficient reads have been retained after running deblur**. This denoising tool filters out reads that either do match to known noise or that do not match with low similarity to the expected amplicon region. If your samples have very low depth after running deblur (compared to the input read depth) this could be a red flag that either you ran the tool incorrectly, you have a lot of noise in your data, or that deblur is inappropriate for your dataset. You can also use this visualization to decide how to filter your table later on. 
 
-## 3. Build ****quick phylogeny with [[FastTree](http://www.microbesonline.org/fasttree/)](http://www.microbesonline.org/fasttree/)**
+## 3. Build quick phylogeny with [[FastTree](http://www.microbesonline.org/fasttree/)]
 
-### 3**.1 Making multiple-sequence alignment**
+### 3.1 Making multiple-sequence alignment
 
-We'll need to make a multiple-sequence alignment of the ASVs before running FastTree. We'll use [[MAFFT](https://mafft.cbrc.jp/alignment/software/)](https://mafft.cbrc.jp/alignment/software/) to make a *de novo* multiple-sequence alignment of the ASVs.
+We'll need to make a multiple-sequence alignment of the ASVs before running FastTree. We'll use [[MAFFT](https://mafft.cbrc.jp/alignment/software/)] to make a *de novo* multiple-sequence alignment of the ASVs.
 
 ```bash
 #make folder for output files
@@ -203,13 +203,13 @@ qiime alignment mafft --i-sequences deblur_output/representative_sequences.qza \
                       --o-alignment tree_out/rep_seqs_aligned.qza
 ```
 
-### 3**.2 Filtering multiple-sequence alignment**
+### 3.2 Filtering multiple-sequence alignment
 
 Variable positions in the alignment need to be masked before FastTree is run, which can be done with this command:
 
 ```bash
 qiime alignment mask --i-alignment tree_out/rep_seqs_aligned.qza \
-										 --o-masked-alignment tree_out/rep_seqs_aligned_masked.qza
+                     --o-masked-alignment tree_out/rep_seqs_aligned_masked.qza
 ```
 
 ### 3.3 Running FastTree
@@ -314,7 +314,7 @@ qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_v
 
 ### 5.4 ****Identifying differentially abundant features with ANCOM****
 
-[[ANCOM](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/)](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/) is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount of 1 first needs to be added:
+[[ANCOM](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/)] is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount of 1 first needs to be added:
 
 ```bash
 qiime composition add-pseudocount --i-table deblur_output/deblur_table_filt.qza \
