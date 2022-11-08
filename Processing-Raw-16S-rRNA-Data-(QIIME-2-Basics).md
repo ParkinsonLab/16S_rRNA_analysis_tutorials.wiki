@@ -233,11 +233,13 @@ qiime phylogeny midpoint-root --i-tree tree_out/rep_seqs_aligned_masked_tree.qza
 
 ### 4.1 Assign taxonomy
 
-There are a number of taxonomy classifiers that you can use with the qiime2 feature classifier. For the purposes of this tutorial, we will use one that won’t require too much memory. Download the following Naive Bayes classifier trained on Greengenes 13-8 99% OTUs full-length sequences with your VBox’s firefox browser: [https://data.qiime2.org/2018.6/common/gg-13-8-99-nb-classifier.qza](https://data.qiime2.org/2018.6/common/gg-13-8-99-nb-classifier.qza)
+There are a number of taxonomy classifiers that you can use with the qiime2 feature classifier. For the purposes of this tutorial, we will use one that won’t require too much memory. Download the Naive Bayes classifier trained on Greengenes 13-8 99% OTUs full-length sequences.
 
 ```bash
+wget https://data.qiime2.org/2018.6/common/gg-13-8-99-nb-classifier.qza
+
 qiime feature-classifier classify-sklearn --i-reads deblur_output/representative_sequences.qza \
-                                          --i-classifier ~/Downloads/gg-13-8-99-nb-classifier.qza\
+                                          --i-classifier gg-13-8-99-nb-classifier.qza\
                                           --p-n-jobs 4 \
                                           --o-classification taxonomy.qza
                    
