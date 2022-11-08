@@ -260,7 +260,7 @@ A key quality control step is to plot rarefaction curves for all of your samples
 qiime diversity alpha-rarefaction --i-table deblur_output/table.qza \
                                   --p-max-depth X \
                                   --p-steps 20 \
-                                  --i-phylogeny tree_out/rep_seqs_aligned_masked_tree_rooted.qza
+                                  --i-phylogeny tree_out/rep_seqs_aligned_masked_tree_rooted.qza \
                                   --o-visualization qzv_files/rarefaction_curves.qzv
 ```
 
