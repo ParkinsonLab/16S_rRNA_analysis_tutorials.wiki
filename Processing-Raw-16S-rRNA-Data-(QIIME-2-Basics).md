@@ -4,7 +4,7 @@ This tutorial is adapted from: [[Amplicon SOP v2 (qiime2 2018.6) · LangilleLab/
 
 ### Micobiome Helper VirtualBox
 
-Please download the VirtualBox and then download the MicrobiomeHelper. Follow the instructions on installation and importing. 
+Please download the VirtualBox and then download the MicrobiomeHelper.
 
 ### FASTQC and QIIME 2 and cutadapt
 
