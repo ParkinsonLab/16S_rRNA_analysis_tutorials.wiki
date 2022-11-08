@@ -160,7 +160,7 @@ Run the [[deblur](https://github.com/biocore/deblur)] workflow to correct read
 
 Use “qzv_files/reads_trimmed_joined_f.qzv” (Interactive Quality Plot tab) in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. Quality scores generally should not drop below 30. If quality profiles are good, we still generally need to trim the last 10 nucleotides.
 
-Finally, input that length in the deblur option `--p-trim-length`below and rerun the command.
+Finally, input that length in the deblur option `--p-trim-length`below and run the command.
 
 ```bash
 #run denoising pipe
