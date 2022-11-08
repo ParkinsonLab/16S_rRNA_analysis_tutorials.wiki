@@ -174,7 +174,7 @@ qiime deblur denoise-16S --i-demultiplexed-seqs reads_trimmed_joined_f.qza \
 
 ### 2.4 Summarize deblur table
 
-Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for your to view. 
+Once a denoising pipeline has been run you can summarize the output table with the below command, which will create a visualization artifact for you to view. 
 
 ```bash
 #summarize output table.qza and create visualization artifact
