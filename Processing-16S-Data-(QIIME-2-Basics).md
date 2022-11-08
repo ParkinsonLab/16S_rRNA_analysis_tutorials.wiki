@@ -1,6 +1,4 @@
-This tutorial is adapted from: 
-
-[[Amplicon SOP v2 (qiime2 2018.6) · LangilleLab/microbiome_helper Wiki](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.6))](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.6))
+This tutorial is adapted from: [[Amplicon SOP v2 (qiime2 2018.6) · LangilleLab/microbiome_helper Wiki](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.6))]
 
 ## Installing required tools
 
