@@ -8,7 +8,7 @@ Please download the VirtualBox and then download the MicrobiomeHelper.
 
 ### FASTQC and QIIME 2 and cutadapt
 
-Both tools are conveniently pre-installed in the Vbox.
+All tools are conveniently pre-installed in the Vbox.
 
 ## Download files
 
