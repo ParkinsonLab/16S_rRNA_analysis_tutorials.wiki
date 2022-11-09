@@ -332,11 +332,29 @@ qiime composition ancom --i-table deblur_output/table_pseudocount.qza \
                         --output-dir ancom_output
 ```
 
-## 6. Exporting the sequence file, OTU table, taxonomy classifications and tree
+## 6. The OTU Approach (Operational Taxonomic Unit)
 
-Usually we would export the files made from qiime2 and import it into R to perform downtream analysis. The following commands is for your future reference if you wish to perform more in depth analysis. 
+So far, this workflow has taken the ASV approach. Run the OTU approach by inserting the following command after Step 2.3. Follow through and finish the rest of the worflow with the output table and representative sequences from this command. Remember to edit the input files and output files or directories to be able to differentiate between the ASV approach and the OTU approach. Do not copy and paste!
 
-### 6.1 Export commands
+```bash
+
+mkdir otu_output
+
+#de novo otu clustering at 97%
+qiime vsearch cluster-features-de-novo \
+--i-table deblur_output/table.qza \
+--i-sequences deblur_output/representative_sequences.qza \
+--p-perc-identity 0.97 \
+--p-threads 4 \
+--o-clustered-table otu_output/table-dn-97.qza \
+--o-clustered-sequences otu_output/rep-seqs-dn-97.qza
+```
+
+## 7. Exporting the sequence file, OTU table, taxonomy classifications and tree
+
+This tutorial uses the qiime2 plug ins for downstream analysis. However, we would usually export the files made from qiime2 and import it into R to perform more in depth downtream analysis. The following commands are for your future reference. 
+
+### 7.1 Export commands
 
 ```bash
 #make directory to store all exported files
