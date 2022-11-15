@@ -9,6 +9,7 @@ The dataset included for this tutorial was originally for a study that compared 
 Please download the VirtualBox and then download the MicrobiomeHelper v0.4.
 
 VirtualBox: https://www.virtualbox.org/wiki/Downloads
+
 MicrobiomeHelper v0.4: https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-Virtual-Box 
 
 ### FASTQC and QIIME 2 and cutadapt
