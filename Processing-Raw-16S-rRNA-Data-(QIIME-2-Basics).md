@@ -12,6 +12,8 @@ VirtualBox: https://www.virtualbox.org/wiki/Downloads
 
 MicrobiomeHelper v0.4: https://github.com/LangilleLab/microbiome_helper/wiki/Microbiome-Helper-Virtual-Box 
 
+The tutorial requires you to download and install an Ubuntu Desktop virtual box. This is an operating system that effectively sits on top of another operating system (e.g. Windows or MacOS) and appears in its own window. Within this virtual box, you will open terminals that will enable you to enter Linux commands, including the commands used in the tutorial.
+
 ### FASTQC and QIIME 2 and cutadapt
 
 All tools are conveniently pre-installed in the Vbox.
