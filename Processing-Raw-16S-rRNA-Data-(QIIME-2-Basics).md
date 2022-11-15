@@ -131,7 +131,7 @@ mkdir qzv_files
 qiime demux summarize --i-data reads_trimmed.qza --o-visualization qzv_files/reads_trimmed.qzv
 ```
 
-All of the FASTQs are now in the single artifact file `reads_trimmed.qza`. This file format can be a little confusing at first, but it is actually just a zipped folder. We can visualize the QZV file in ([https://view.qiime2.org/](https://view.qiime2.org/)). 
+All of the FASTQs are now in the single artifact file `reads_trimmed.qza`. This file format can be a little confusing at first, but it is actually just a zipped folder. We can visualize the QZV file in ([https://view.qiime2.org/](https://view.qiime2.org/)). Simply click and drag your QZV file from your folder to the website. 
 
 ## 2. Denoising the reads into amplicon sequence variants
 
