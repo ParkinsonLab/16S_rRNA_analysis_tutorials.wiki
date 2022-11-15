@@ -162,9 +162,11 @@ qiime quality-filter q-score-joined --i-demux reads_trimmed_joined.qza \
 qiime demux summarize --i-data reads_trimmed_joined_f.qza --o-visualization qzv_files/reads_trimmed_joined_f.qzv
 ```
 
-### 2.3 Running deblur
+### 2.3 Running deblur to assign ASVs
 
-Run the [[deblur](https://github.com/biocore/deblur)] workflow to correct reads and get amplicon sequence variants (ASVs). Note that the below command will retain singletons, which would have been filtered out unless we set `--p-min-reads 1`, and is for 16S sequences only. 
+Run the [[deblur](https://github.com/biocore/deblur)] workflow to correct reads and get amplicon sequence variants (ASVs). We will later generate operational taxonomic units (OTUs) and perform downtream analyses based on OTU counts at the end of this tutorial to compare it to the ASV approach. 
+
+Note that the below command will retain singletons, which would have been filtered out unless we set `--p-min-reads 1`, and is for 16S sequences only. 
 
 Use “qzv_files/reads_trimmed_joined_f.qzv” (Interactive Quality Plot tab) in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. These interactive plots can be used to determine if there is a drop in quality at some point in your sequences, which can help you with choosing trimming parameters. Quality scores generally should not drop below 20-30. If quality profiles are good, we still generally need to trim the last 10 nucleotides.
 
