@@ -270,7 +270,7 @@ The following will be using qiime2 plug-ins for downstream analysis.
 
 ### 5.1 Generate rarefaction curves
 
-A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by running the summarize command above).
+A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by looking at qzv_files/deblur_table.qzv).
 
 ```bash
 qiime diversity alpha-rarefaction --i-table deblur_output/table.qza \
