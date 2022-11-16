@@ -332,7 +332,7 @@ qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_v
 
 ### 5.4 ****Identifying differentially abundant features with ANCOM****
 
-[[ANCOM](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/)] is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount of 1 first needs to be added:
+[[ANCOM](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/)] is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount of 1 first needs to be added. This is because that the log-ratio transformation, by its nature, fails if the input data contain any zero values.
 
 ```bash
 qiime composition add-pseudocount --i-table deblur_output/table.qza \
