@@ -18,6 +18,12 @@ The tutorial requires you to download and install an Ubuntu Desktop virtual box.
 
 All tools are conveniently pre-installed in the Vbox.
 
+```bash
+#activate qiime2 environment
+source activate qiime2-2018.6
+```
+
+
 ## Download files
 
 This workflow assumes that the input is raw paired-end MiSeq data in demultiplexed FASTQ format. The filenames are expected to look like this: `105CHE6WT_S325_L001_R1_001.fastq.gz`, where each field separated by an `_` character corresponds to: (1) the sample name, (2) the sample# on the run, (3) the lane number, (4) the read number (R1 = forward, R2 = reverse), and (5) the set number.
