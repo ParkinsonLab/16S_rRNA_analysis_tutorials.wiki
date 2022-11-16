@@ -19,7 +19,7 @@ The tutorial requires you to download and install an Ubuntu Desktop virtual box.
 All tools are conveniently pre-installed in the Vbox.
 
 ```bash
-#activate qiime2 environment
+#activate qiime2 and stand-alone cutadapt 
 source activate qiime2-2018.6
 ```
 
