@@ -40,7 +40,7 @@ cd working_directory #go into working directory, this workflow will assume you w
 #download raw sequence files and metadata onto your VBox Desktop
 wget https://github.com/ParkinsonLab/16S_rRNA_analysis_tutorials/releases/download/files_for_tutorial/qiime2_tutorial_files.zip 
 #unzip
-tar -xvf qiime2_tutorial_files.zip 
+unzip qiime2_tutorial_files.zip 
 
 #take a look at the downloaded files
 ls qiime2_tutorial_files
