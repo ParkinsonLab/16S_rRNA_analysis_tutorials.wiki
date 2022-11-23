@@ -183,7 +183,7 @@ Please put in --p-trim-length 320 to keep outputs consistent.
 ```bash
 #run denoising pipe
 qiime deblur denoise-16S --i-demultiplexed-seqs reads_trimmed_joined_f.qza \
-                         --p-trim-length X \
+                         --p-trim-length 320 \
                          --p-sample-stats \
                          --p-jobs-to-start 4 \
                          --p-min-reads 1 \
