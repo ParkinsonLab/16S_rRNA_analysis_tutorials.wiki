@@ -178,7 +178,7 @@ Use “qzv_files/reads_trimmed_joined_f.qzv” (Interactive Quality Plot tab) in
 
 Finally, input that length in the deblur option `--p-trim-length`below and run the command.
 
-Please put in --p-trim-length 320 to keep outputs consistent. 
+Hint: X should be at least 300 or more. Be careful not to put an integer that is longer than your actual sequences. 
 
 ```bash
 #run denoising pipe
@@ -274,6 +274,8 @@ The following will be using qiime2 plug-ins for downstream analysis.
 
 A key quality control step is to plot rarefaction curves for all of your samples to determine if you performed sufficient sequencing. The below command will generate these plots (X is a placeholder for the maximum depth in your dataset, which you can determine by looking at qzv_files/deblur_table.qzv).
 
+Hint: Find the sample with the highest sampling depth. X is that sample's sampling depth. 
+
 ```bash
 qiime diversity alpha-rarefaction --i-table deblur_output/table.qza \
                                   --p-max-depth X \
@@ -314,6 +316,8 @@ qiime taxa barplot --i-table deblur_output/table_trt.qza \
 ### 5.3 Calculating diversity metrics and generating ordination plots
 
 Common alpha and beta-diversity metrics can be calculated with a single command in QIIME2. In addition, ordination plots (such as PCoA plots for weighted UniFrac distances) will be generated automatically as well. This command will also rarefy all samples to the sample sequencing depth before calculating these metrics (X is a placeholder for the lowest *reasonable* sample depth; samples with depth below this cut-off will be excluded).
+
+Hint: Find the sample with the lowest sampling depth. X is that sample's sampling depth. 
 
 ```bash
 qiime diversity core-metrics-phylogenetic --i-table deblur_output/table.qza \
