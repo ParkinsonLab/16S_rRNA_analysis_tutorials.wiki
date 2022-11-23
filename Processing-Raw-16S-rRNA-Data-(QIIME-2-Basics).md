@@ -178,6 +178,8 @@ Use “qzv_files/reads_trimmed_joined_f.qzv” (Interactive Quality Plot tab) in
 
 Finally, input that length in the deblur option `--p-trim-length`below and run the command.
 
+Please put in --p-trim-length 320 to keep outputs consistent. 
+
 ```bash
 #run denoising pipe
 qiime deblur denoise-16S --i-demultiplexed-seqs reads_trimmed_joined_f.qza \
