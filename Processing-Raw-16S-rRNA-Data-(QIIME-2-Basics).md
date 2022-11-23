@@ -178,12 +178,12 @@ Use “qzv_files/reads_trimmed_joined_f.qzv” (Interactive Quality Plot tab) in
 
 Finally, input that length in the deblur option `--p-trim-length`below and run the command.
 
-Hint: X should be at least 300 or more. Be careful not to put an integer that is longer than your actual sequences. 
+Hint: X should be at least 310 or more. Be careful not to put an integer that is longer than your actual sequences. 
 
 ```bash
 #run denoising pipe
 qiime deblur denoise-16S --i-demultiplexed-seqs reads_trimmed_joined_f.qza \
-                         --p-trim-length 320 \
+                         --p-trim-length X \
                          --p-sample-stats \
                          --p-jobs-to-start 4 \
                          --p-min-reads 1 \
