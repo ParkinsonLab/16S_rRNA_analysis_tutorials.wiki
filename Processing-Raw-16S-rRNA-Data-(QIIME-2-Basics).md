@@ -1,6 +1,8 @@
 This tutorial is adapted from: [[Amplicon SOP v2 (qiime2 2018.6) · LangilleLab/microbiome_helper Wiki](https://github.com/LangilleLab/microbiome_helper/wiki/Amplicon-SOP-v2-(qiime2-2018.6))]
 
-The dataset included for this tutorial was originally for a study that compared how different microbial-based products would affect the gut microbial composition compared to antibiotic treatment. Originally 158 chicken cecal content samples were used for this project; for simplicity, only 10 samples were used in this tutorial dataset. For your interest and further reading, this is the study published in Animal Microbiome: https://rdcu.be/cZlog
+The dataset included for this tutorial was originally for a study that compared how different microbial-based products would affect the gut microbial composition compared to antibiotic treatment. Originally 158 chicken cecal content samples were used for this project; for simplicity, only 10 samples were used in this tutorial dataset. **Samples were sequenced by capturing the V4/V5 hypervariable region of the 16S rRNA gene to capture bacterial taxonomic groups**
+
+For your interest and further reading, this is the study published in Animal Microbiome: https://rdcu.be/cZlog
 
 ## Installing required tools
 
