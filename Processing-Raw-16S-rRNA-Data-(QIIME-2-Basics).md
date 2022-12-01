@@ -336,6 +336,8 @@ qiime diversity alpha-group-significance --i-alpha-diversity diversity/shannon_v
                                          --o-visualization diversity/shannon_compare_groups.qzv
 ```
 
+Using the same command above, you can turn any of the vector QZA files to a QZV file to visualize on QIIME2 View website (https://view.qiime2.org/). Try making a QZV file for "observed_features_vector.qza" to visualize the Observed index for each treatment group. 
+
 ### 5.4 ****Identifying differentially abundant features with ANCOM****
 
 [[ANCOM](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4450248/)] is one method to test for difference in the relative abundance of features between sample groupings. It is a compositional approach that makes no assumptions about feature distributions. However, it requires that all features have non-zero abundances so a pseudocount of 1 first needs to be added. This is because that the log-ratio transformation, by its nature, fails if the input data contain any zero values.
