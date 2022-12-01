@@ -360,7 +360,11 @@ qiime composition ancom --i-table deblur_output/table_pseudocount.qza \
 
 ## 6. The OTU Approach (Operational Taxonomic Unit)
 
-So far, this workflow has taken the ASV approach. Run the OTU approach by inserting the following command after Step 2.3. Follow through and finish the rest of the worflow with the output table and representative sequences from this command. Remember to edit the input files and output files or directories to be able to differentiate between the files generated from the ASV approach and the OTU approach. Do not copy and paste!
+So far, this workflow has taken the ASV approach. 
+
+Run the OTU approach by inserting the following command after Step 2.3. Follow through and finish the rest of the workflow (from Steps 2.4 to 5.4) with the output table and representative sequences from this command. 
+
+Remember to edit the input files and output files or directories to be able to differentiate between the files generated from the ASV approach and the OTU approach. Do not copy and paste! 
 
 ```bash
 
