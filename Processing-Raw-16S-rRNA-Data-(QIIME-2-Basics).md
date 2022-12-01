@@ -174,11 +174,11 @@ Run the [[deblur](https://github.com/biocore/deblur)] workflow to correct read
 
 Note that the below command will retain singletons, which would have been filtered out unless we set `--p-min-reads 1`, and is for 16S sequences only. 
 
-Use “qzv_files/reads_trimmed_joined_f.qzv” (Interactive Quality Plot tab) in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. These interactive plots can be used to determine if there is a drop in quality at some point in your sequences, which can help you with choosing trimming parameters. Quality scores generally should not drop below 20-30. **If quality profiles are good, we still generally need to trim the last 10 nucleotides.**
+Use “qzv_files/reads_trimmed_joined_f.qzv” (Interactive Quality Plot tab) in order to select a length to trim back to that maintains the largest/acceptable quantity of reads. These interactive plots can be used to determine if there is a drop in quality at some point in your sequences, which can help you with choosing trimming parameters. **Quality scores generally should not drop below 20-30. If quality profiles are good, we still generally need to trim the last 10 nucleotides.**
 
 Finally, input that length in the deblur option `--p-trim-length`below and run the command.
 
-Hint: X should be at least 300 or more. Be careful not to put an integer that is longer than your actual sequences. 
+**Hint: X should be at least 300 or more. Be careful not to put an integer that is longer than your actual sequences. Do not forget to trim at least 10 nucleotides even if quality scores are good.**
 
 ```bash
 #run denoising pipe
