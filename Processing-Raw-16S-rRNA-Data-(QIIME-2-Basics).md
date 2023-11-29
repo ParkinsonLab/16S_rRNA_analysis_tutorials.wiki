@@ -4,6 +4,10 @@ The dataset included for this tutorial was originally for a study that compared 
 
 For your interest and further reading, this is the study published in Animal Microbiome: https://rdcu.be/cZlog
 
+## Notes:
+* Please follow the steps and commands below. Lines noted with "#" are comments or notes that explain code. To avoid confusion, copy and paste the commands line by line. If you encounter errors, you may have to type it manually. 
+* Copy and paste keyboard shortcuts do not work on Microbiome Helper since it is Linux
+
 ## Installing required tools
 
 ### Micobiome Helper VirtualBox
